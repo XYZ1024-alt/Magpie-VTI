@@ -1,0 +1,38 @@
+{
+  "name": "magpie-vti",
+  "version": "0.1.0",
+  "description": "magpie provider plugin for VTI (vps.town): the models your VTI API key can use, and its VTC quota on the usage card",
+  "type": "module",
+  "main": "./src/index.ts",
+  "files": [
+    "src/*.ts",
+    "!src/*.test.ts"
+  ],
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "opencode",
+    "opencode-plugin",
+    "vti",
+    "vps.town"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write ."
+  },
+  "magpie": {
+    "name": "VTI",
+    "icon": "https://vps.town/logo.png"
+  },
+  "dependencies": {
+    "valibot": "^1.5.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}
