@@ -56,6 +56,10 @@ export interface UsageWindow {
   readonly span?: number
   // the exact model ids the window counts
   readonly models?: readonly string[]
+  // a model's family, and the group sharing one allowance: the card shows a
+  // pool's own windows (no family) in place of its models'
+  readonly family?: string
+  readonly pool?: string
 }
 
 export interface UsageResult {

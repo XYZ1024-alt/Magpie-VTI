@@ -60,13 +60,28 @@ describe("auth.usage", () => {
 
     expect(card.plan).toBe("Sonata")
     const [weekly, monthly, ...models] = card.windows
-    expect(weekly).toMatchObject({ name: "Weekly", limit: 24000000, unit: "VTC", resetsAt: 1796634769, span: 604800 })
+    expect(weekly).toMatchObject({
+      name: "Weekly",
+      limit: 24000000,
+      unit: "VTC",
+      resetsAt: 1796634769,
+      span: 604800,
+      pool: "VTC",
+    })
     expect(weekly?.amount).toBeCloseTo(2696611.61, 2)
     expect(monthly).toMatchObject({ name: "Monthly", limit: 69600000, resetsAt: 1798619263, span: 2592000 })
     expect(monthly?.amount).toBeCloseTo(2696611.61, 2)
+    // vti-16 is held below the card, so it keeps a row of its own
     expect(models).toEqual([
-      { name: "gpt-6-luna", models: ["gpt-6-luna"], balance: 21303388.39, unit: "VTC" },
-      { name: "qwen3.8", models: ["qwen3.8"], balance: 21358388.39, unit: "VTC" },
+      {
+        name: "gpt-6-luna",
+        models: ["gpt-6-luna"],
+        balance: 21303388.39,
+        unit: "VTC",
+        pool: "VTC",
+        family: "gpt-6-luna",
+      },
+      { name: "qwen3.8", models: ["qwen3.8"], balance: 21358388.39, unit: "VTC", pool: "VTC", family: "qwen3.8" },
       { name: "vti-16", models: ["vti-16"], balance: 0, unit: "VTC" },
     ])
   })
@@ -80,8 +95,8 @@ describe("auth.usage", () => {
     })
     expect(await (await VtiPlugin()).auth.usage(getAuth)).toEqual({
       windows: [
-        { name: "Key limit", amount: 749.5, limit: 1000, unit: "VTC" },
-        { name: "vti-8", models: ["vti-8"], balance: 250.5, unit: "VTC" },
+        { name: "Key limit", amount: 749.5, limit: 1000, unit: "VTC", pool: "VTC" },
+        { name: "vti-8", models: ["vti-8"], balance: 250.5, unit: "VTC", pool: "VTC", family: "vti-8" },
       ],
     })
   })
